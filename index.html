@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>شكرًا على جهودكم</title>
+<style>html,body{margin:0;height:100%;background:#FAFCFC;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}</style>
+</head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbyYjDCoR_RljqH8HzKH6CaIHtQsw7WjsJN4otyq7qgeAdZnbyV2a7wB2CXCpuqBAgpR/exec" title="شاشة الشكر" allow="fullscreen; screen-wake-lock"></iframe>
+<script>
+/* يحفظ إذن العرض على جهاز الشاشة، ولا يعطيه إلا للشاشة المفتوحة داخل هذه الصفحة */
+addEventListener('message', e => {
+  if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin) || e.source.top !== window || !e.data) return;
+  try {
+    if (typeof e.data.thanksKey === 'string') localStorage.setItem('thanksKey', e.data.thanksKey);
+    else if (e.data.thanks === 'ready') { const k = localStorage.getItem('thanksKey'); if (k) e.source.postMessage({ thanksKey: k }, e.origin); }
+  } catch {}
+});
+</script>
+</body>
+</html>
