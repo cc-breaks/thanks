@@ -9,15 +9,6 @@
 <style>html,body{margin:0;height:100%;background:#F4F8F8;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}p{font:20px/1.8 Tahoma,sans-serif;color:#00344B;text-align:center;margin:0;padding:20vh 24px 0}</style>
 </head>
 <body>
-<script>
-/* المفتاح يأتي بعد # في الرابط الخاص، فلا يصل إلى GitHub. يُحفظ على هذا الجهاز ويُحذف من شريط العنوان */
-const APP = 'https://script.google.com/macros/s/AKfycbyYjDCoR_RljqH8HzKH6CaIHtQsw7WjsJN4otyq7qgeAdZnbyV2a7wB2CXCpuqBAgpR/exec?page=data&k=';
-let k = (location.hash.match(/^#k=([0-9a-f]{64})$/) || [])[1];
-try { if (k) localStorage.setItem('thanksData', k); else k = localStorage.getItem('thanksData'); } catch {}
-history.replaceState(null, '', location.pathname);
-if (k) { const f = document.createElement('iframe'); f.title = 'بيانات شاشة الشكر'; f.src = APP + k; document.body.append(f); }
-else { const p = document.createElement('p'); p.textContent = 'هذا الجهاز غير معرّف. افتح رابطك الخاص هنا مرة واحدة، وبعدها تفتح الصفحة مباشرة.'; document.body.append(p); }
-addEventListener('hashchange', () => location.reload());
-</script>
+<iframe title="بيانات شاشة الشكر" src="https://script.google.com/macros/s/AKfycbyYjDCoR_RljqH8HzKH6CaIHtQsw7WjsJN4otyq7qgeAdZnbyV2a7wB2CXCpuqBAgpR/exec?page=data"></iframe>
 </body>
 </html>
