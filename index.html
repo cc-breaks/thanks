@@ -10,14 +10,10 @@
 <body>
 <iframe src="https://script.google.com/macros/s/AKfycbyYjDCoR_RljqH8HzKH6CaIHtQsw7WjsJN4otyq7qgeAdZnbyV2a7wB2CXCpuqBAgpR/exec" title="شاشة الشكر" allow="fullscreen; screen-wake-lock"></iframe>
 <script>
-/* يحفظ إذن العرض على جهاز الشاشة، ولا يعطيه إلا للشاشة المفتوحة داخل هذه الصفحة */
-addEventListener('message', e => {
-  if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin) || e.source.top !== window || !e.data) return;
-  try {
-    if (typeof e.data.thanksKey === 'string') localStorage.setItem('thanksKey', e.data.thanksKey);
-    else if (e.data.thanks === 'ready') { const k = localStorage.getItem('thanksKey'); if (k) e.source.postMessage({ thanksKey: k }, e.origin); }
-  } catch {}
-});
+/* كل يوم بعد الخامسة فجرًا تُعاد الشاشة لتأخذ آخر إصدار، بعد التأكد أن الشبكة تعمل */
+const f = document.querySelector('iframe'), day = () => new Date(Date.now() - 5 * 36e5).toDateString();
+let last = day();
+setInterval(() => { if (day() !== last) fetch(f.src, { mode: 'no-cors' }).then(() => { last = day(); f.src = f.src; }).catch(() => {}); }, 60000);
 </script>
 </body>
 </html>
